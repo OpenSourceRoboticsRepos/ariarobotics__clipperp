@@ -65,3 +65,10 @@ Default CMD `docker/run_demo.sh` runs (CPU only, ~1 min):
    from `/data/7-Scenes` if mounted, else gdown of the authors' 80 MB zip; `FETCH_DATA=0`
    skips) plus the upstream `examples/python/demo_clipperp.py 0 1`.
 It prints `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ariarobotics__clipperp:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ariarobotics__clipperp:demo osrr/ariarobotics__clipperp:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
