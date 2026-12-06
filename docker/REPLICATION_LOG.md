@@ -114,7 +114,8 @@ Recall: 0.89
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2024/repos/ariarobotics__clipperp
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ariarobotics__clipperp.git
+cd ariarobotics__clipperp
 docker build --progress=plain -t osrr/ariarobotics__clipperp:demo .
 docker run --rm --name osrr_clipperp osrr/ariarobotics__clipperp:demo
 # offline (skip the Google Drive download) / with local data:
