@@ -4,23 +4,23 @@ year: 2024
 repo: ariarobotics__clipperp
 url: https://github.com/ariarobotics/clipperp
 commit: a524943
-paper: CLIPPER+: A Fast Maximal Clique Algorithm for Robust Global Registration
+paper: "CLIPPER+: A Fast Maximal Clique Algorithm for Robust Global Registration"
 languages: C++, Python (pybind11 bindings), MATLAB (demos/tests, MEX bindings)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/gtest_cliques_check.py, docker/dimacs_benchmark.py, docker/bunny_registration.py, docker/sevenscenes_benchmark.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (DIMACS9.mat, bun10k.ply) + downloaded at run time 7-Scenes.zip from authors' Google Drive (80 MB)
 demo: gtests + DIMACS max-clique benchmark + synthetic bunny registration with 50-95% outliers + paper's 7-Scenes kitchen registration graphs (244 pairs) and upstream demo_clipperp.py
 run_command: docker build --progress=plain -t osrr/ariarobotics__clipperp:demo . && docker run --rm --name osrr_clipperp osrr/ariarobotics__clipperp:demo
 result: success
-result_detail: 7-Scenes 244 pairs: omega ratio 0.993, precision 0.876, recall 0.871, 243/244 registered (median 1.69 deg/4.2 cm), 38 ms avg; DIMACS mean omega ratio 0.943 all valid; bunny 12/12 up to 95% outliers; upstream gtests 2/4 (stale expectations)
+result_detail: "7-Scenes 244 pairs: omega ratio 0.993, precision 0.876, recall 0.871, 243/244 registered (median 1.69 deg/4.2 cm), 38 ms avg; DIMACS mean omega ratio 0.943 all valid; bunny 12/12 up to 95% outliers; upstream gtests 2/4 (stale expectations)"
 fixes: Python binding includes non-existent clipper/clipper.h and clipper/utils.h (sed to clipperplus/... in image); MATLAB DIMACS test and examples ported to headless Python scripts; gdown for Google Drive data
 image_size: 1.11 GB
 build_minutes: 4
 work_minutes: 40
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
